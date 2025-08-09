@@ -1,0 +1,177 @@
+/* General page styling */
+body {
+    margin: 0;
+    font-family: 'Kiwi Maru', serif;
+    overflow: hidden;
+    background-color: #1a1a1a;
+    color: #333;
+}
+
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+/* --- Gate & Lock Screen --- */
+.gate-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 200;
+}
+.gate {
+    position: absolute;
+    top: 0;
+    width: 50.5vw;
+    height: 100vh;
+    background-color: #4a2c2a;
+    background-image: linear-gradient(90deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 10%, rgba(0,0,0,0) 90%, rgba(0,0,0,0.4) 100%), url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+    border-top: 10px solid #2b1a19;
+    border-bottom: 10px solid #2b1a19;
+    box-sizing: border-box;
+    transition: transform 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+#left-gate, #left-gate-bad { left: 0; border-left: 10px solid #2b1a19; border-right: 5px solid #2b1a19; }
+#right-gate, #right-gate-bad { right: 0; border-right: 10px solid #2b1a19; border-left: 5px solid #2b1a19; }
+
+/* Gate States */
+#left-gate.open, #left-gate-bad.open { transform: translateX(-100%); }
+#right-gate.open, #right-gate-bad.open { transform: translateX(100%); }
+.gate.closed { transform: translateX(0); }
+
+
+#lock-interface {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #c0c0c0;
+    padding: 25px 40px;
+    border-radius: 10px;
+    border: 5px solid #5a5a5a;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    transition: opacity 0.5s ease;
+    z-index: 101;
+}
+#lock-interface h2 { margin: 0 0 15px 0; color: #333; }
+#pin-input { width: 150px; height: 40px; font-size: 24px; text-align: center; letter-spacing: 15px; border: 2px solid #5a5a5a; border-radius: 5px; background-color: #e0e0e0; padding-left: 15px; }
+#error-message { color: red; margin-top: 10px; font-weight: bold; visibility: hidden; }
+
+/* --- Main Content & Questionnaire --- */
+#main-content {
+    background-size: cover;
+    background-position: center;
+    /* HIGHLIGHT: This is where you put your background image URL */
+    background-image: url('background/sakura.jpg');
+}
+
+#questionnaire-box {
+    padding: 2rem 3rem;
+    background-color: rgba(255, 240, 245, 0.92);
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
+    text-align: center;
+    color: #5c3c3c;
+    z-index: 10;
+    max-width: 80%;
+    min-width: 300px;
+}
+#question-text { font-size: 1.5rem; margin-bottom: 2rem; }
+#options-container { display: flex; flex-direction: column; gap: 1rem; }
+.option-button {
+    padding: 1rem;
+    font-family: 'Kiwi Maru', serif;
+    font-size: 1rem;
+    border: 2px solid #ffb7c5;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #d16081;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+.option-button:hover {
+    background-color: #ffb7c5;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+}
+
+/* --- Falling Petals --- */
+.sakura-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 5; }
+.leaf {
+    position: absolute;
+    width: 16px;
+    height: 20px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 40"><path fill="%23ffb7c5" d="M15 40 C 20 30, 30 20, 30 10 C 30 0, 20 0, 15 5 C 10 0, 0 0, 0 10 C 0 20, 10 30, 15 40 Z" /></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    top: -5%;
+    animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+
+/* --- FIXED Game Page Layout --- */
+#game-page {
+    background-color: #000;
+    font-family: 'VT323', monospace;
+}
+#game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#shooter-game {
+    background: linear-gradient(to bottom, #020107, #0b0629, #1f1147);
+    border: 4px solid #fff;
+    border-radius: 8px;
+    cursor: none;
+    box-shadow: 0 0 20px #ff00ff;
+}
+#game-overlay {
+    width: 100%;
+    padding: 10px 20px;
+    color: #fff;
+    text-align: center;
+    box-sizing: border-box;
+    margin-bottom: 10px; /* Space between text and canvas */
+}
+#game-message { font-size: 1.5rem; margin-bottom: 10px; text-shadow: 2px 2px #ff00ff; }
+#game-stats { display: flex; justify-content: space-around; font-size: 2rem; }
+
+/* --- Final Lock/Message Screens --- */
+#bad-ending-page { background-color: #1a1a1a; z-index: 150; }
+#final-message-page { background: #1a1a1a; }
+.final-lock-container {
+    position: relative;
+    padding: 3rem;
+    text-align: center;
+    color: #f0f0f0;
+    font-size: 1.5rem;
+    z-index: 210;
+}
+#try-again-button {
+    margin-top: 2rem;
+    background-color: #c0c0c0;
+    color: #333;
+    border-color: #5a5a5a;
+}
+#try-again-button:hover {
+    background-color: #fff;
+    color: #000;
+}
